@@ -40,3 +40,4 @@
    - Trả lời: Để bảo đảm `sequence_05` giữ đúng vai trò tập kiểm tra độc lập (hold-out). Nếu điều chỉnh ngưỡng sau khi thấy kết quả `sequence_05`, bộ ngưỡng bị tinh chỉnh theo tập kiểm tra (data leakage), khiến kết quả đánh giá không phản ánh khả năng bắt lỗi trên dữ liệu mới.
 3. **Cờ `implied_speed` báo 80 m/s ở một xe con. Hai nguyên nhân có thể, và một lượt mở ảnh để phân biệt.**
    - Trả lời: Hai nguyên nhân thường gặp là: (1) **Tráo `track_id` (ID swap)** giữa hai xe ở hai frame liên tiếp, hoặc (2) **Lỗi vị trí cuboid / sai khoảng thời gian `Δt`** làm tâm hộp nhảy vọt giả tạo. **Một lượt mở ảnh để phân biệt:** mở frame ngay sau bước nhảy trên camera quan sát được cả vùng xe xuất hiện, kiểm tra trực tiếp nhãn `track_id` gắn trên từng xe: nếu hai xe thật vẫn có hộp ôm đúng thân xe nhưng đổi mã `track_id` cho nhau thì là **ID swap**; nếu thấy một hộp nhảy ra khoảng trống không có xe thì là **lỗi đặt hộp**.
+
