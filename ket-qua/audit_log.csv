@@ -1,18 +1,18 @@
 seq,frame,track_id,cam,reviewer,reason,finding
-sequence_01,7,4,cam03,P2,Kiem moc truoc diem gay calib_step f8 tren cam03,Xe do khop tot (1.2 px; 374 pts); chua co lech calib o frame 7
-sequence_01,8,4,cam03,P2,Xac nhan co calib_step cam03 f8..19 (1.10 deg) tren xe do,Cung xe do tid=4 nhay lech 19.0 px ngay tu frame 8; xac nhan loi calib (SNS)
-sequence_01,13,7,cam03,P2,Doi chieu xe chay tren cam03 f13 de tach calib va dong bo,Xe chay 13.05 m/s cung lech 21.3 px ngang xe do; xac nhan calib -0.90 deg (SNS)
-sequence_01,14,3,cam01,P2,Xac nhan co size_drift tid=3 f10..19 (+25%),Cuboid tid=3 gian dai tu 4.35 m len 5.44 m so voi frame 0..9; xac nhan size_drift (LBL)
-sequence_02,10,8,cam03,P2,Spot-check sequence sach tai diem outlier tho 18.7 px,Xe rat gan camera (box 946x875 px; sai so 1.45% duong cheo; IoU > 0.90); xac nhan seq02 sach
-sequence_03,0,5,cam05,P2,Doi chieu xe do tren cam05 f0 de tach dong bo,Xe do khop sat (0.8 px; 389 pts) tren cam05; khong bi lech calib
-sequence_03,0,7,cam05,P2,Xac nhan co moving_only cam05 f0..9 (moving-static 9.7 px),Xe chay 11.52 m/s lech 18.4 px trong khi xe do khop; xac nhan lech dong bo +215 ms (SNS/PRC)
-sequence_03,7,2,cam01,P2,Xac nhan co yaw_flip tid=2 f6..9 (nhay 180 deg),Huong cuboid tid=2 quay nguoc 180 deg (-180 -> 0 deg) tu f6..9; xac nhan yaw_flip (LBL)
-sequence_03,12,4,cam03,P2,Xac nhan co implied_speed 84 m/s tid=4 f11..12,Track 4 nhay tu x=23.03 m sang 31.48 m va doi chieu dai 4.42->4.48 m; trao ID voi tid=6 (LBL)
-sequence_03,12,6,cam01,P2,Xac nhan co implied_speed 84 m/s tid=6 f11..12,Track 6 nhay nguoc tu x=31.54 m ve 23.09 m; xac nhan cap ID swap 4 <-> 6 (LBL)
-sequence_04,9,5,cam01,P2,Xac nhan co size_plausible tid=5 f0..19 (l=9.50 m),Cuboid gan nhan Car dai bat thuong 9.50 m (vuot [3.0; 6.0] m); xac nhan size_plausible (LBL)
-sequence_04,7,90,cam01,P2,Xac nhan co no_support tid=90 f4..11 (< 10 pts),Khong co diem LiDAR (0 pts) va khong co detection 2D khop; xac nhan box ma ghost (LBL/MDL)
-sequence_05,11,4,cam01,P2,Kiem moc truoc diem gay calib_step f12 tren cam01,Xe do tid=4 khop tot (2.9 px) tai frame 11; chua co lech calib
-sequence_05,12,4,cam01,P2,Xac nhan co calib_step cam01 f12..19 (0.75 deg) tren xe do,Cung xe do tid=4 nhay lech 14.6 px ngay tu frame 12; xac nhan loi calib (SNS)
-sequence_05,14,7,cam01,P2,Doi chieu xe chay tren cam01 f14 de tach calib va dong bo,Xe chay 7.90 m/s cung lech 11.5 px ngang xe do (12.9-15.1 px); xac nhan calib 0.75 deg (SNS)
-sequence_05,15,3,cam03,P2,Xac nhan co implied_speed 95 m/s tid=3 f14..15,Track 3 nhay tu xe do (18.91; -6.07; l=4.40 m) sang xe chay (13.63; 1.77; l=4.31 m); trao ID voi tid=8 (LBL)
-sequence_05,15,8,cam05,P2,Xac nhan co implied_speed 91 m/s tid=8 f14..15,Track 8 nhay nguoc tu xe chay (14.28; 1.79; l=4.31 m) ve xe do (18.88; -6.05; l=4.40 m); xac nhan cap ID swap 3 <-> 8 (LBL)
+sequence_01,7,4,cam03,P2,Kiem moc truoc diem gay calib_step f8 tren cam03,3D om khit LiDAR (374 pts); hop chieu tren cam03 khop sat than xe do (1.2 px; 125 vs 126 px); moc sach truoc f8
+sequence_01,8,4,cam03,P2,Xac nhan co calib_step cam03 f8..19 (1.10 deg) tren xe do,3D van om khit LiDAR nhung hop chieu cam03 doi sang trai ~19 px (dx=-18.9 px) ngay tu f8; xac nhan loi calib (SNS)
+sequence_01,13,7,cam03,P2,Doi chieu xe chay tren cam03 f13 de tach calib va dong bo,Xe chay 13.05 m/s: 3D om LiDAR; hop chieu cam03 cung doi sang trai ~21 px (dx=-21.3 px) giong xe do; xac nhan calib -0.90 deg (SNS)
+sequence_01,14,3,cam01,P2,Xac nhan co size_drift tid=3 f10..19 (+25%),Cuboid 3D keo dai tho ra ngoai cum diem LiDAR (4.35->5.44 m; +25%); hop chieu cam01 rong hon than xe (201 vs 178 px); xac nhan size_drift (LBL)
+sequence_02,10,8,cam03,P2,Spot-check sequence sach tai diem outlier tho 18.7 px,Xe chay rat gan camera (box 946x875 px); vien hop chieu om sat than xe va LiDAR (18.7 px chi 1.45% duong cheo; IoU>0.90); xac nhan seq02 sach
+sequence_03,0,5,cam05,P2,Doi chieu xe do tren cam05 f0 de tach dong bo,Xe do 389 pts: 3D khop LiDAR va hop chieu om sat than xe tren cam05 (0.8 px; 109 vs 110 px); loai tru loi calib
+sequence_03,0,7,cam05,P2,Xac nhan co moving_only cam05 f0..9 (moving-static 9.7 px),Xe chay 11.52 m/s: 3D om khit LiDAR nhung hop chieu cam05 truot sang phai ~16 px (18.4 px) trong khi xe do khop; xac nhan lech dong bo +215 ms (SNS/PRC)
+sequence_03,7,2,cam01,P2,Xac nhan co yaw_flip tid=2 f6..9 (nhay 180 deg),Hop van om dung vi tri xe va LiDAR (388 pts) nhung mat truoc/mui ten cuboid quay nguoc 180 deg (-180->0 deg tu f6-9); xac nhan yaw_flip (LBL)
+sequence_03,12,4,cam03,P2,Xac nhan co implied_speed 84 m/s tid=4 f11..12,Tren cam03 va 3D; tid=4 van om khit than xe do (1.7 px) nhung da nhay sang xe phia truoc x=31.48 m (von la tid=6 o f11); xac nhan ID swap (LBL)
+sequence_03,12,6,cam01,P2,Xac nhan co implied_speed 84 m/s tid=6 f11..12,Tren cam01 va 3D; tid=6 nhay nguoc ve chiec xe phia sau x=23.09 m (von la tid=4 o f11); xac nhan cap ID swap 4<->6 (LBL)
+sequence_04,9,5,cam01,P2,Xac nhan co size_plausible tid=5 f0..19 (l=9.50 m),Cuboid 3D nhan Car dai bat thuong 9.50 m; tho dai khoi cum diem LiDAR va than xe tren cam01 (hop 156 vs xe ~110 px); xac nhan size_plausible (LBL)
+sequence_04,7,90,cam01,P2,Xac nhan co no_support tid=90 f4..11 (< 10 pts),Cuboid 3D nam o vung trong khong co diem LiDAR (0 pts); chieu len cam01 roi vao khoang trong khong co xe; xac nhan box ma ghost (LBL/MDL)
+sequence_05,11,4,cam01,P2,Kiem moc truoc diem gay calib_step f12 tren cam01,Xe do tid=4: 3D khop LiDAR va hop chieu om sat than xe tren cam01 (2.9 px; 120 vs 119 px); moc sach truoc f12
+sequence_05,12,4,cam01,P2,Xac nhan co calib_step cam01 f12..19 (0.75 deg) tren xe do,Cung xe do tid=4: 3D giu nguyen theo LiDAR nhung hop chieu cam01 doi sang trai ~15 px (dx=-14.5 px) ngay tu f12; xac nhan calib 0.75 deg (SNS)
+sequence_05,14,7,cam01,P2,Doi chieu xe chay tren cam01 f14 de tach calib va dong bo,Xe chay 7.90 m/s: 3D om LiDAR; hop chieu cam01 cung doi sang trai ~12 px (dx=-11.5 px) cung huong xe do; khang dinh calib (SNS)
+sequence_05,15,3,cam03,P2,Xac nhan co implied_speed 95 m/s tid=3 f14..15,Tren cam03 va 3D; tid=3 nhay tu xe do (18.91; -6.07) sang bam than xe chay (13.63; 1.77; 95 m/s) von la tid=8 o f14; xac nhan ID swap (LBL)
+sequence_05,15,8,cam05,P2,Xac nhan co implied_speed 91 m/s tid=8 f14..15,Tren cam05 va 3D; tid=8 nhay nguoc tu xe chay ve bam chiec xe do (18.88; -6.05; 91 m/s) von la tid=3 o f14; xac nhan cap ID swap 3<->8 (LBL)
