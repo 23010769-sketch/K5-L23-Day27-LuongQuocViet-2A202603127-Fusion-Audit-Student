@@ -1,0 +1,12 @@
+priority,seq,frame,track_id,cam,rule,reason
+1,sequence_01,8,5,cam03,calib_step,Kiem xe do tren cam03 tai diem gay f8 (1.10 deg)
+1,sequence_01,13,7,cam03,calib_step,Kiem xe chay tren cam03 f13 de xac nhan calib (cung lech voi xe do)
+1,sequence_03,0,5,cam05,moving_only,Doi chieu xe do khop tren cam05 f0 (0.8 px) de tach dong bo
+1,sequence_03,0,7,cam05,moving_only,"Kiem xe chay lech lon tren cam05 f0 (18.4 px, moving-static 9.7 px)"
+2,sequence_01,14,3,cam01,size_drift,Xac nhan co size_drift (25% vs first frames) f10..19
+2,sequence_03,7,2,cam01,yaw_flip,Xac nhan co yaw_flip (heading jump > threshold) f6..9
+2,sequence_03,12,4,cam03,implied_speed,Xac nhan co implied_speed (84 m/s) f11..12
+2,sequence_03,12,6,cam01,implied_speed,Xac nhan co implied_speed (84 m/s) f11..12
+2,sequence_04,7,90,cam01,no_support,Xac nhan co no_support (< 10 pts) f4..11
+2,sequence_04,9,5,cam01,size_plausible,Xac nhan co size_plausible (l=9.50 w=1.77 h=1.50) f0..19
+3,sequence_02,10,8,cam03,clean_spotcheck,"Spot-check sequence sach (residual tho 18.7 px nhung box rat gan/lon, norm < 2%)"

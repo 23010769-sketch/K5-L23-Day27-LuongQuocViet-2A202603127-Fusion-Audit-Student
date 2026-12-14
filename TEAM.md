@@ -4,7 +4,7 @@
 
 - Tên nhóm (mã nhóm): Nhóm Tâm - Ánh - Việt
 - Lớp / Level: K5-L23
-- Nhánh thực hiện: A (dự kiến; có thể mở rộng B/C tùy tiến độ)
+- Nhánh thực hiện: B/C + Xưởng tính năng CVAT (phần P2)
 - Repo nhóm: `K5-L23-Day27-LuongQuocViet-2A202603127-Fusion-Audit-Student`
 
 ## Thành viên
@@ -14,7 +14,7 @@ Nhóm gồm 3 thành viên. Dùng cột `Bí danh` (`P1` … `P3`) khi ghi cột
 | STT | Họ tên | MSSV | Email | Bí danh | Vai trò |
 | --: | ------ | ---- | ----- | ------- | ------- |
 |   1 | Lương Quốc Việt | 003127 | - | P1 | Người chạy lệnh + Trưởng guideline (`labkit`, `fusion_checks_l2.py`, `build_cvat_task.py`, `push_cvat_labels.py`, chốt `ket-qua/thresholds.yaml`, gắn tag `lock-d27`, chạy `flags_01..04.csv` & `flags_holdout.csv`) |
-|   2 | Trương Mỹ Tâm | 03106 | - | P2 | Trưởng nhật ký + Xác nhận cờ (người duy nhất ghi `ket-qua/audit_log.csv`, giữ quỹ ≤ 30 lượt, điền `checked`/`correct`, tổng hợp `ket-qua/check_report.md`) |
+|   2 | Trương Mỹ Tâm | 2A202603106 | - | P2 | Trưởng nhật ký + Xác nhận cờ (người duy nhất ghi `ket-qua/audit_log.csv`, giữ quỹ ≤ 30 lượt, điền `checked`/`correct`, tổng hợp `ket-qua/check_report.md`) |
 |   3 | Trần Thị Ngọc Ánh | 03157 | - | P3 | Trưởng QC + Điều phối (lập `ket-qua/qc6.csv`, `ket-qua/decision.md`, giữ mốc giờ 80′/135′, viết `report/team/group_report.md` và 5 slide `ket-qua/present.pdf`) |
 
 ## Phân công sequence & quỹ lượt mở ảnh
@@ -38,5 +38,5 @@ Chia sequence 01–04 cho các máy: một sequence chỉ nằm trên một máy
 Mỗi thành viên tạo một báo cáo riêng trong `report/team/` theo dạng `report/team/<MSSV>_<HoTen>.md` (kèm 3 câu Exit ticket) và tự nộp URL fork công khai lên LMS:
 
 - `report/team/003127_LuongQuocViet.md`
-- `report/team/03106_TruongMyTam.md`
+- `report/team/2A202603106_TruongMyTam.md`
 - `report/team/03157_TranThiNgocAnh.md`

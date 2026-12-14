@@ -18,6 +18,8 @@ coach_*
 !ket-qua/tinh-nang/*.csv
 !ket-qua/tinh-nang/*.json
 .cvat-*credentials*
+.env
+.env.*
 __pycache__/
 .venv/
 
