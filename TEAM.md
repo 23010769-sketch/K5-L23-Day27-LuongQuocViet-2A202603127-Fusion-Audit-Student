@@ -2,38 +2,41 @@
 
 ## Thông tin nhóm
 
-- Tên nhóm (mã nhóm):
-- Lớp / Level:
-- Nhánh thực hiện: A / B / C
-- Repo nhóm: `K5-<Level>-DAY27-<TenNhom>-FusionAudit`
+- Tên nhóm (mã nhóm): Nhóm Tâm - Ánh - Việt
+- Lớp / Level: K5-L23
+- Nhánh thực hiện: A (dự kiến; có thể mở rộng B/C tùy tiến độ)
+- Repo nhóm: `K5-L23-Day27-LuongQuocViet-2A202603127-Fusion-Audit-Student`
 
 ## Thành viên
 
-Điền đầy đủ thành viên (4–5 người). Dùng cột `Bí danh` (`P1` … `P5`) khi ghi cột `reviewer` trong `ket-qua/audit_log.csv`.
+Nhóm gồm 3 thành viên. Dùng cột `Bí danh` (`P1` … `P3`) khi ghi cột `reviewer` trong `ket-qua/audit_log.csv`.
 
 | STT | Họ tên | MSSV | Email | Bí danh | Vai trò |
 | --: | ------ | ---- | ----- | ------- | ------- |
-|   1 | ...    | ...  | ...   | P1      | Trưởng guideline (chốt ngưỡng `thresholds.yaml`, ghi lý do từ phân bố) |
-|   2 | ...    | ...  | ...   | P2      | Người chạy lệnh (`labkit`, `fusion_checks_l2.py`, giữ tên tệp) |
-|   3 | ...    | ...  | ...   | P3      | Trưởng nhật ký (`audit_log.csv`, giữ quỹ 30 lượt; kiêm Điều phối nếu nhóm 4) |
-|   4 | ...    | ...  | ...   | P4      | Trưởng QC (`qc6.csv`, kiểm mỗi nhận định có một con số) |
+|   1 | Lương Quốc Việt | 003127 | - | P1 | Người chạy lệnh + Trưởng guideline (`labkit`, `fusion_checks_l2.py`, `build_cvat_task.py`, `push_cvat_labels.py`, chốt `ket-qua/thresholds.yaml`, gắn tag `lock-d27`, chạy `flags_01..04.csv` & `flags_holdout.csv`) |
+|   2 | Trương Mỹ Tâm | 03106 | - | P2 | Trưởng nhật ký + Xác nhận cờ (người duy nhất ghi `ket-qua/audit_log.csv`, giữ quỹ ≤ 30 lượt, điền `checked`/`correct`, tổng hợp `ket-qua/check_report.md`) |
+|   3 | Trần Thị Ngọc Ánh | 03157 | - | P3 | Trưởng QC + Điều phối (lập `ket-qua/qc6.csv`, `ket-qua/decision.md`, giữ mốc giờ 80′/135′, viết `report/team/group_report.md` và 5 slide `ket-qua/present.pdf`) |
 
-*(Nếu nhóm 5 người, thêm dòng `5` với bí danh `P5`, vai trò `Điều phối (giữ giờ, 5 slide)`.)*
+## Phân công sequence & quỹ lượt mở ảnh
 
-Chia sequence 01–04 cho các máy: một sequence chỉ nằm trên một máy CVAT; ai mở ảnh của sequence nào thì sang máy đó. Trưởng nhật ký là người duy nhất ghi `audit_log.csv` để quỹ 30 lượt không bị đếm trùng.
+Chia sequence 01–04 cho các máy: một sequence chỉ nằm trên một máy CVAT; ai mở ảnh của sequence nào thì sang máy đó. **Trưởng nhật ký (P2 - Tâm)** là người duy nhất ghi `ket-qua/audit_log.csv` để quỹ 30 lượt không bị đếm trùng.
+
+| Thành viên | Bí danh | CVAT phụ trách | Quỹ mở ảnh dự kiến | Công việc chính theo chặng |
+| --- | --- | --- | --- | --- |
+| Lương Quốc Việt | P1 | `sequence_01` (+ `sequence_05` ở T4) | ≤ 6 lượt (`seq01`) + ~5 lượt dự phòng (`seq05`) | T1: đóng gói & nạp CVAT `seq01`; T2: chạy `labkit --health`, chốt `thresholds.yaml` kèm `# lý do:`; T3: chạy `fusion_checks_l2.py`, commit & push tag `lock-d27`; T4: chạy 1 lần `flags_holdout.csv` trên `sequence_05` |
+| Trương Mỹ Tâm | P2 | `sequence_02`, `sequence_03` | ≤ 7 lượt (`seq02`) + ≤ 6 lượt (`seq03`) | T1: nạp CVAT `seq02..03`; T3: xác nhận cờ `seq02..03`, quản lý duy nhất `audit_log.csv` (≤ 30 lượt, ≤ 3/track, ≤ 10/seq), điền `checked`/`correct`, viết `check_report.md` (precision dạng `đúng/đã xem`, tách calibration vs đồng bộ, nhận xét sequence sạch) |
+| Trần Thị Ngọc Ánh | P3 | `sequence_04` | ≤ 6 lượt (`seq04`) | T1: nạp CVAT `seq04`; T3: duyệt cờ `seq04` (báo P2 ghi log); T5: lập `qc6.csv` & `decision.md` (mã `LBL`/`MDL`/`SNS`/`PRC`, quyết định đơn vị nhỏ nhất + `condition`), viết `report/team/group_report.md` và 5 slide `ket-qua/present.pdf`; T6: điều phối trình bày |
 
 ## Ghi nhận T1 · Ba nhân chứng (frame 0, sequence 01)
 
-- Xe đỗ track: ...
-- Xe chạy track: ...
-- Nhân chứng đang bất đồng (nếu có): ...
+- Xe đỗ track: Chưa kiểm trên CVAT (cập nhật sau khi mở `sequence_01` frame 0)
+- Xe chạy track: Chưa kiểm trên CVAT (cập nhật sau khi mở `sequence_01` frame 0)
+- Nhân chứng đang bất đồng (nếu có): Chưa kiểm trên CVAT (cập nhật sau khi mở `sequence_01` frame 0)
 
 ## Cá nhân
 
-Mỗi thành viên tạo một báo cáo riêng trong `report/team/` theo dạng:
+Mỗi thành viên tạo một báo cáo riêng trong `report/team/` theo dạng `report/team/<MSSV>_<HoTen>.md` (kèm 3 câu Exit ticket) và tự nộp URL fork công khai lên LMS:
 
-```text
-report/team/MSSV_HoTen.md
-```
-
-Ví dụ: `report/team/2A20260001_NguyenVanAn.md`.
+- `report/team/003127_LuongQuocViet.md`
+- `report/team/03106_TruongMyTam.md`
+- `report/team/03157_TranThiNgocAnh.md`
