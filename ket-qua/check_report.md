@@ -1,6 +1,6 @@
 # Bảng đúng/sai của bộ kiểm tra · Day 27
 
-*(Kết quả kiểm định trên `sequence_01`–`sequence_04` với ngưỡng trong `scripts/thresholds.yaml`, đã đối chiếu và xác nhận trên 4 task CVAT `D27-TAV-seq01..04` [`ID=46..49`] với `12 / 30` lượt trong `ket-qua/audit_log.csv`; giữ lại `18` lượt dự phòng cho hold-out `sequence_05`.)*
+*(Kết quả kiểm định trên `sequence_01`–`sequence_04` với ngưỡng đã khóa trong `ket-qua/thresholds.yaml` (tag `lock-d27`), đã đối chiếu và xác nhận trên 4 task CVAT `D27-TAV-seq01..04` [`ID=46..49`] với `12 / 30` lượt trong `ket-qua/audit_log.csv`; giữ lại `18` lượt dự phòng cho hold-out `sequence_05`.)*
 
 ## 1. Bảng tổng hợp cờ theo luật (`sequence_01`–`sequence_04`)
 
@@ -11,7 +11,7 @@
 | size_plausible | sequence_04 | 1 | 1 | 1 | 0 | 1/1 | `track_id=5`, frame 0–19, `l=9.50 w=1.77 h=1.50` (vượt `[3.0, 6.0]`, `audit_log` dòng 12) |
 | size_drift | sequence_01 | 1 | 1 | 1 | 0 | 1/1 | `track_id=3`, frame 10–19, `25% vs first frames` (`l` nhảy `4.35 -> 5.44 m`, `audit_log` dòng 5) |
 | yaw_flip | sequence_03 | 1 | 1 | 1 | 0 | 1/1 | `track_id=2`, frame 6–9, `heading jump > threshold` (yaw `-180° -> 0° -> -180°`, `audit_log` dòng 9) |
-| implied_speed | sequence_03 | 2 | 2 | 2 | 0 | 2/2 | `track_id=4` & `track_id=6`, frame 11–12, `84 m/s` (xác nhận cặp ID swap `4 <-> 6`, `audit_log` dòng 10–11) |
+| implied_speed | sequence_03 | 2 | 2 | 2 | 0 | 2/2 | `track_id=4` & `track_id=6`, nhảy `84 m/s` ở frame 11→12; hai track tráo ID từ frame 12 đến hết frame 19 (track 4 ở x = 31,5 m suốt f12–19; xác nhận cặp ID swap `4 <-> 6`, `audit_log` dòng 10–11) |
 | no_support | sequence_04 | 1 | 1 | 1 | 0 | 1/1 | `track_id=90`, frame 4–11, `< 10 pts` (`0` điểm LiDAR trong box, box ma, `audit_log` dòng 13) |
 
 - **Tổng kết xác nhận cờ:** `8/8` cờ đúng (precision tổng `8/8`, `0` cờ sai); tổng quỹ đã dùng `12/30` lượt (`4` lượt `seq01`, `1` lượt `seq02` spot-check, `5` lượt `seq03`, `2` lượt `seq04`; còn lại `18` lượt cho `sequence_05`).
@@ -65,10 +65,10 @@ Phân biệt dựa trên hai nhóm xe (đứng yên `speed <= 1.0 m/s` và đang
   2. `sequence_01 / track_id=3` (`f10–19`): `size_drift`
   3. `sequence_03 / cam05` (`f0–9`): `moving_only`
   4. `sequence_03 / track_id=2` (`f6–9`): `yaw_flip`
-  5. `sequence_03 / track_id=4 & 6` (`f11–12`): `implied_speed` (cặp ID swap)
+  5. `sequence_03 / track_id=4 & 6` (bước nhảy `f11→12`, tráo ID `f12–19`): `implied_speed` (cặp ID swap)
   6. `sequence_04 / track_id=5` (`f0–19`): `size_plausible`
   7. `sequence_04 / track_id=90` (`f4–11`): `no_support`
-- Recall đạt **`7/7`** họ lỗi phát hiện được trên 4 sequence thực hành; Precision tổng đạt **`8/8`**.
+- Recall ước lượng **`7/7`** lỗi, mỗi lỗi một họ (calibration, đồng bộ, size drift, yaw lật, đổi ID, kích thước phi lý, box ma); mẫu số là số lỗi nhóm tự xác nhận bằng mắt nên đây chỉ là ước lượng. Precision tổng **`8/8`**.
 
 ## 5. Minh bạch sử dụng công cụ hỗ trợ (`RULES.md`)
 

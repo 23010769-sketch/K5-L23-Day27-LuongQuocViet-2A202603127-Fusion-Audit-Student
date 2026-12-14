@@ -42,7 +42,7 @@ Chỉ ghi số tổng hợp. Không dán ảnh, ảnh chụp màn hình hay nhã
 | Mục | Nội dung |
 | --- | --- |
 | Nguồn | Lỗi nhãn thật trên `sequence_03` (`track_id=2, 4, 6`) và `sequence_01` (`track_id=3`) |
-| Lỗi thật hoặc chỗ đau hôm nay | `sequence_03 / track_id=2 / f6–9` (`yaw` lật `180°`), `sequence_03 / track_id=4, 6 / f11–12` (`implied_speed = 84 m/s`, nhảy vị trí `x: 23.0 m <-> 31.5 m`), `sequence_01 / track_id=3 / f10–19` (`size_drift 25%`, `l: 4.35 -> 5.44 m`) |
+| Lỗi thật hoặc chỗ đau hôm nay | `sequence_03 / track_id=2 / f6–9` (`yaw` lật `180°`), `sequence_03 / track_id=4, 6 / f12–19` (bước nhảy f11→12, `implied_speed = 84 m/s`, nhảy vị trí `x: 23.0 m <-> 31.5 m`), `sequence_01 / track_id=3 / f10–19` (`size_drift 25%`, `l: 4.35 -> 5.44 m`) |
 | Họ lỗi | yaw lật / ID swap / size drift |
 | Người gán nhãn đang khổ ở đâu | Trong chế độ Standard 3D của CVAT, hộp lật `180°` hoặc tráo ID giữa 2 xe giống nhau rất khó nhận ra khi chỉ xem từng frame rời |
 | Hành vi mong muốn trong CVAT | Khi lưu hoặc chuyển frame, CVAT cảnh báo ngay nếu `yaw` nhảy `> 120°`, kích thước lệch `> 10%` hoặc tốc độ ngụ ý `> 50 m/s`, kèm nút gợi ý đảo `yaw ± 180°` / đổi lại `track_id` |
@@ -70,7 +70,7 @@ Chỉ ghi số tổng hợp. Không dán ảnh, ảnh chụp màn hình hay nhã
 **Chạy lại (≤ 5 dòng, từ gốc repo):**
 
 ```bash
-python ket-qua/tinh-nang/fusion_triage.py --data data --thresholds scripts/thresholds.yaml --out ket-qua/tinh-nang/triage_report.html --csv ket-qua/tinh-nang/triage_candidates.csv
+python ket-qua/tinh-nang/fusion_triage.py --data data --thresholds ket-qua/thresholds.yaml --out ket-qua/tinh-nang/triage_report.html --csv ket-qua/tinh-nang/triage_candidates.csv
 ```
 
 **Đầu ra:**
@@ -86,7 +86,7 @@ python ket-qua/tinh-nang/fusion_triage.py --data data --thresholds scripts/thres
 | 03 | 60 góc nhìn, `30` điểm `px > 10` | `5` lượt định tuyến (giảm 91,7%), ước lượng `cam05` trễ `+215 ms` (còn `2.49 px`) | Phủ đủ `moving_only`, `yaw_flip`, 2× `implied_speed` |
 | 04 | 60 góc nhìn, `16` điểm `px > 10` | `2` lượt định tuyến (giảm 96,7%), `norm > 10%` = `0` (`med IoU = 0.946`) | Phủ đủ `size_plausible` (`tid=5`) và `no_support` (`tid=90`) |
 
-Tổng hợp 4 sequence: giảm từ **240 góc nhìn thô xuống còn 11/30 lượt định tuyến** trong khi phủ **8/8 cờ (100% họ lỗi phát hiện được)**, giữ lại **19 lượt dự phòng** cho đối chiếu thêm và `sequence_05`.
+Tổng hợp 4 sequence: giảm từ **240 góc nhìn thô xuống còn 11/30 lượt định tuyến** trong khi phủ **8/8 cờ (100% họ lỗi phát hiện được)**, giữ lại **19 lượt dự phòng**; thực tế nhóm dùng 12 lượt (thêm 1 lượt mốc frame 7 trước điểm gãy seq01) nên còn **18 lượt** cho `sequence_05`.
 
 **Giới hạn đã biết:**
 - Ước lượng góc xoay (`estimate_calib_deg`) giả định sai lệch chủ yếu quanh trục thẳng đứng (yaw) của camera và cần có ít nhất vài xe đỗ trong khung hình; nếu lệch pitch/roll lớn hoặc không có xe đỗ thì độ chính xác giảm.
