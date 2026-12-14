@@ -9,7 +9,7 @@
 
 ## 2. Phần việc phụ trách và đóng góp cụ thể
 
-- Lập `ket-qua/qc6.csv` (15 dòng camera × sequence, gồm seq05; cột `flags_confirmed`/`flags_false` lấy từ 12 lượt trong `audit_log.csv`: 8 đúng, 0 sai) và `ket-qua/decision.md` (16 đơn vị quyết định, mọi Hold/Rework có điều kiện, mỗi Rework trỏ về một dòng `audit_log.csv`).
+- Lập `ket-qua/qc6.csv` (15 dòng camera × sequence, gồm seq05; cột `flags_confirmed`/`flags_false` lấy từ 17 lượt trong `audit_log.csv`: 11 đúng, 0 sai) và `ket-qua/decision.md` (16 đơn vị quyết định, mọi Hold/Rework có điều kiện, mỗi Rework trỏ về một dòng `audit_log.csv`).
 - Viết `report/team/group_report.md` và 5 slide `ket-qua/present.pdf`; giữ mốc 80′ / 135′.
 - Ngưỡng đã đề xuất và con số làm căn cứ: điều kiện mở lại calibration là trung vị lệch < 8,7 px, đúng bằng tiêu chí lô 0,5° (1000·tan 0,5°); seq01 cam03 đang ở 18,7–20,5 px, seq05 cam01 ở 12,4–13,4 px.
 - Một cờ đã xem trên CVAT (seq / frame / track / camera, đúng hay sai, vì sao): seq04 / frame 7 / track 90 / cam01, cờ `no_support` đúng (box ma). Lượt mở do P2 (Tâm) thực hiện và ghi ở `audit_log.csv` dòng 13: trong hộp không có điểm LiDAR nào và không có detection 2D khớp. Tôi dùng kết quả này khi lập `qc6.csv`/`decision.md`, đối chiếu với số liệu script: track 90 có < 10 điểm suốt frame 4–11, tốc độ 0,0 m/s, chỉ sống 8/20 frame, nên kết luận Rework `MDL` (xóa box ma).
