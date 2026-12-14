@@ -5,14 +5,14 @@ Người viết: P3 · Trần Thị Ngọc Ánh (Trưởng QC + Điều phối).
 ## 1. Thông tin nhóm
 
 - Tên nhóm: Nhóm Tâm - Ánh - Việt
-- Nhánh thực hiện: A (chỉ chỉnh ngưỡng, dùng 6 luật có sẵn)
+- Nhánh thực hiện: B/C + Xưởng tính năng CVAT (6 luật chuẩn trong `scripts/fusion_checks_l2.py`, bổ sung bảng xe đỗ/xe chạy 12 `cam × seq`, CUSUM, hồi quy `px ~ v` và công cụ `ket-qua/tinh-nang/fusion_triage.py`)
 - Danh sách thành viên, MSSV và phân công vai: xem [TEAM.md](../../TEAM.md)
 
 ## 2. Tóm tắt ngưỡng và kết quả kiểm định
 
-- Bảng ngưỡng đã khóa tại tag `lock-d27`: xem `ket-qua/thresholds.yaml` (P1 · Việt chốt).
-- Bảng đúng/sai bộ kiểm tra và tách calibration vs đồng bộ: xem `ket-qua/check_report.md` (P2 · Tâm tổng hợp).
-- Quỹ lượt mở ảnh đã dùng: chờ P2 chốt `audit_log.csv` (dự kiến ≤ 30 lượt: seq01 ≤ 6, seq02 ≤ 7, seq03 ≤ 6, seq04 ≤ 6, seq05 ~5).
+- Bảng ngưỡng đã khóa tại tag `lock-d27`: xem `ket-qua/thresholds.yaml` (P1 · Việt chốt, giữ `calib_deg: 0.5`).
+- Bảng đúng/sai bộ kiểm tra và tách calibration vs đồng bộ: xem `ket-qua/check_report.md` (P2 · Tâm tổng hợp, precision `8/8`, Recall `7/7` họ lỗi).
+- Quỹ lượt mở ảnh đã dùng: `12 / 30` lượt trong `ket-qua/audit_log.csv` (`4` lượt `seq01`, `1` lượt `seq02`, `5` lượt `seq03`, `2` lượt `seq04`; còn lại `18` lượt dự phòng cho `sequence_05`).
 
 Với ngưỡng mặc định của 6 luật, seq01–04 cho 8 cờ (seq01: 2, seq02: 0, seq03: 4, seq04: 2), thuộc bốn họ lỗi:
 
@@ -27,7 +27,7 @@ Seq02 không có cờ nào: độ lệch theo frame cao nhất 4,1 px, hiệu xe
 
 ## 3. Kết quả sequence kiểm tra (sequence 05)
 
-Chạy một lần sau tag `lock-d27`, không sửa ngưỡng (P1). `ket-qua/flags_holdout.csv` có 3 cờ:
+Chạy một lần sau tag `lock-d27`, không sửa ngưỡng (P1), đồng thời đã dựng sẵn task CVAT `D27-TAV-seq05` (`ID=50`) để kiểm tra trực quan khi cần (trong `18` lượt quỹ còn lại). `ket-qua/flags_holdout.csv` có 3 cờ:
 
 - `calib_step` cam01 frame 12–19, 0,75° (≈ 13 px). Xe đỗ lệch 13,4 px, xe chạy 12,4 px nên là calibration, không phải đồng bộ.
 - `implied_speed` track 3 (95 m/s) và track 8 (91 m/s) ở frame 14→15: một xe đỗ và một xe chạy đổi ID từ frame 15 đến 19.
@@ -43,11 +43,11 @@ Tổng hợp quyết định theo đơn vị nhỏ nhất (chi tiết trong `ket
 - Rework `MDL`: box ma seq04 t90 frame 4–11.
 - Hold: seq03 cam05 frame 10–19 (xe chạy còn 5,0 px so với xe đỗ 2,1 px), kiểm lại sau khi đồng bộ.
 
-Các quyết định trên dựa trên số đo của script; dòng nào bị lượt mở ảnh CVAT bác bỏ sẽ được sửa trước mốc 135′.
+Các quyết định trên khớp kết quả kiểm tra 12 lượt trong `ket-qua/audit_log.csv` (seq01–04) và kết quả chạy hold-out sau tag `lock-d27`.
 
 ## 5. Tổng hợp đóng góp và phần nâng cao (nếu có)
 
 - Chi tiết đóng góp cá nhân và Exit ticket nằm trong từng tệp `report/team/<MSSV>_<HoTen>.md`.
-- P1 Việt: track health, ngưỡng, cờ seq01–05, tag `lock-d27`. P2 Tâm: nhật ký mở ảnh, precision, `check_report.md`. P3 Ánh: `qc6.csv`, `decision.md`, báo cáo nhóm, 5 slide, điều phối giờ.
-- Có dùng AI (Claude) để tính số liệu trên dữ liệu số và mã nguồn, không đưa ảnh vào. Nhóm kiểm lại bằng cách chạy lại lệnh trong `ngay-27/lab-27.md` và đối chiếu trên CVAT.
-- Chưa làm phần cộng điểm Xưởng tính năng CVAT.
+- P1 Việt (`2A202603127`): `track_health_01..04.csv`, `thresholds.yaml`, `flags_01.csv`, `flags_04.csv`, tag `lock-d27`, `flags_holdout.csv`, task CVAT `D27-TAV-seq05`. P2 Tâm (`2A202603106`): 4 task CVAT `seq01..04`, `flags_02/03.csv`, `audit_log.csv` (`12/30`), `check_report.md` (Nhánh B/C), phần cộng điểm Xưởng tính năng CVAT. P3 Ánh (`03157`): `qc6.csv`, `decision.md`, `group_report.md`, `present.pdf`.
+- Có dùng AI hỗ trợ phân tích trên dữ liệu số và mã nguồn (tuyệt đối không đưa ảnh vào). Nhóm kiểm chứng lại toàn bộ con số bằng cách chạy `scripts/fusion_checks_l2.py`, `ket-qua/tinh-nang/fusion_triage.py`, `python -m labkit` và đối chiếu trên CVAT.
+- Phần cộng điểm Xưởng tính năng CVAT: xem [ket-qua/cvat_features.md](../../ket-qua/cvat_features.md) và mã chạy thật tại [ket-qua/tinh-nang/fusion_triage.py](../../ket-qua/tinh-nang/fusion_triage.py) (rút từ `240` góc nhìn thô xuống `11/30` lượt định tuyến, ước lượng `-0.90°` và `+215 ms`, giảm điểm outlier giả `seq02` từ `2` xuống `0`).

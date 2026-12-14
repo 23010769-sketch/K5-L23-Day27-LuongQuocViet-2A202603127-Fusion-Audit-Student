@@ -1,16 +1,16 @@
 seq,cam,calib_step_frame,sync_signature,flags_confirmed,flags_false,main_root_cause,verdict,condition
-sequence_01,cam01,,khong,,,LBL,Rework,"Track 3 frame 10-19: dua l tu 5,44 m ve 4,35 m (size_drift +25%); phan con lai cua cam01 Release"
-sequence_01,cam03,8,khong,,,SNS,Rework,"Tu frame 8: hieu chinh lai ngoai tham so cam03 (lech 1,10 deg, xe do 18,7 px = xe chay 20,5 px); frame 0-7 Release; mo lai khi trung vi do lech < 8,7 px tren frame 8-19"
-sequence_01,cam05,,khong,,,LBL,Rework,"Track 3 frame 10-19 (cung loi size_drift, thay tren cam05); phan con lai Release"
-sequence_02,cam01,,khong,,,,Release,
-sequence_02,cam03,,khong,,,,Release,
-sequence_02,cam05,,khong,,,,Release,
-sequence_03,cam01,,khong,,,LBL,Rework,"Track 2 frame 6-9 lat yaw 180 deg; track 4 va 6 doi ID tu frame 12-19; sua nhan cac track nay, phan con lai Release"
-sequence_03,cam03,,khong,,,LBL,Rework,"Track 2 frame 6-9 lat yaw; track 4/6 doi ID frame 12-19"
-sequence_03,cam05,,co,,,SNS,Rework,"Frame 0-9: xe chay lech 12,5 px, xe do 1,9 px, doc 1,98 px/(m/s); can dong bo lai timestamp anh cam05 voi LiDAR; mo lai khi hieu xe chay - xe do < 5 px tren ca 20 frame. Kem track 4/6 doi ID frame 12-19"
-sequence_04,cam01,,khong,,,LBL,Rework,"Track 5 l = 9,50 m ca 20 frame (sua kich thuoc); xoa box ma track 90 frame 4-11 (< 10 diem LiDAR, chi song 8/20 frame)"
-sequence_04,cam03,,khong,,,,Release,
-sequence_04,cam05,,khong,,,LBL,Rework,"Track 5 sai kich thuoc; box ma track 90 frame 4-11 (< 10 diem LiDAR)"
-sequence_05,cam01,12,khong,,,SNS,Rework,"Tu frame 12: hieu chinh lai cam01 (0,75 deg; xe do 13,4 px, xe chay 12,4 px); frame 0-11 Release; kem doi ID track 3/8 frame 15-19"
-sequence_05,cam03,,khong,,,LBL,Rework,"Track 3 doi ID voi track 8 tu frame 15-19 (nhay 95 m/s); phan con lai Release"
-sequence_05,cam05,,khong,,,LBL,Rework,"Track 3/8 doi ID frame 15-19 (nhay 95 va 91 m/s); phan con lai Release"
+sequence_01,cam01,,khong,1,0,LBL,Rework,"Track 3 frame 10-19: dua l tu 5,44 m ve 4,35 m (size_drift +25%); phan con lai cua cam01 Release"
+sequence_01,cam03,8,khong,1,0,SNS,Rework,"Tu frame 8: hieu chinh lai ngoai tham so cam03 (lech 1,10 deg, xe do 18,7 px = xe chay 20,5 px); frame 0-7 Release; mo lai khi trung vi do lech < 8,7 px tren frame 8-19"
+sequence_01,cam05,,khong,1,0,LBL,Rework,"Track 3 frame 10-19 (cung loi size_drift, thay tren cam05); phan con lai Release"
+sequence_02,cam01,,khong,0,0,,Release,
+sequence_02,cam03,,khong,0,0,,Release,
+sequence_02,cam05,,khong,0,0,,Release,
+sequence_03,cam01,,khong,3,0,LBL,Rework,"Track 2 frame 6-9 lat yaw 180 deg; track 4 va 6 doi ID tu frame 12-19; sua nhan cac track nay, phan con lai Release"
+sequence_03,cam03,,khong,3,0,LBL,Rework,"Track 2 frame 6-9 lat yaw; track 4/6 doi ID frame 12-19"
+sequence_03,cam05,,co,3,0,SNS,Rework,"Frame 0-9: xe chay lech 12,5 px, xe do 1,9 px, doc 1,98 px/(m/s); can dong bo lai timestamp anh cam05 voi LiDAR; mo lai khi hieu xe chay - xe do < 5 px tren ca 20 frame. Kem track 4/6 doi ID frame 12-19"
+sequence_04,cam01,,khong,2,0,LBL,Rework,"Track 5 l = 9,50 m ca 20 frame (sua kich thuoc); xoa box ma track 90 frame 4-11 (< 10 diem LiDAR, chi song 8/20 frame)"
+sequence_04,cam03,,khong,0,0,,Release,
+sequence_04,cam05,,khong,2,0,LBL,Rework,"Track 5 sai kich thuoc; box ma track 90 frame 4-11 (< 10 diem LiDAR)"
+sequence_05,cam01,12,khong,0,0,SNS,Rework,"Tu frame 12: hieu chinh lai cam01 (0,75 deg; xe do 13,4 px, xe chay 12,4 px); frame 0-11 Release; kem doi ID track 3/8 frame 15-19"
+sequence_05,cam03,,khong,0,0,LBL,Rework,"Track 3 doi ID voi track 8 tu frame 15-19 (nhay 95 m/s); phan con lai Release"
+sequence_05,cam05,,khong,0,0,LBL,Rework,"Track 3/8 doi ID frame 15-19 (nhay 95 va 91 m/s); phan con lai Release"
