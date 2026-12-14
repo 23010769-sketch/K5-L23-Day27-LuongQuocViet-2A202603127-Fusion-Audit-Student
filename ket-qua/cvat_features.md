@@ -86,7 +86,7 @@ python ket-qua/tinh-nang/fusion_triage.py --data data --thresholds ket-qua/thres
 | 03 | 60 góc nhìn, `30` điểm `px > 10` | `5` lượt định tuyến (giảm 91,7%), ước lượng `cam05` trễ `+215 ms` (còn `2.49 px`) | Phủ đủ `moving_only`, `yaw_flip`, 2× `implied_speed` |
 | 04 | 60 góc nhìn, `16` điểm `px > 10` | `2` lượt định tuyến (giảm 96,7%), `norm > 10%` = `0` (`med IoU = 0.946`) | Phủ đủ `size_plausible` (`tid=5`) và `no_support` (`tid=90`) |
 
-Tổng hợp 4 sequence: giảm từ **240 góc nhìn thô xuống còn 11/30 lượt định tuyến** trong khi phủ **8/8 cờ (100% họ lỗi phát hiện được)**, giữ lại **19 lượt dự phòng**; thực tế nhóm dùng 12 lượt (thêm 1 lượt mốc frame 7 trước điểm gãy seq01) nên còn **18 lượt** cho `sequence_05`.
+Tổng hợp 4 sequence: giảm từ **240 góc nhìn thô xuống còn 11/30 lượt định tuyến** trong khi phủ **8/8 cờ (100% họ lỗi phát hiện được)**, giữ lại **19 lượt dự phòng**; thực tế nhóm dùng 12 lượt (thêm 1 lượt mốc frame 7 trước điểm gãy seq01) cho seq01–04, cộng 5 lượt cho `sequence_05`, tổng 17/30.
 
 **Giới hạn đã biết:**
 - Ước lượng góc xoay (`estimate_calib_deg`) giả định sai lệch chủ yếu quanh trục thẳng đứng (yaw) của camera và cần có ít nhất vài xe đỗ trong khung hình; nếu lệch pitch/roll lớn hoặc không có xe đỗ thì độ chính xác giảm.

@@ -14,7 +14,8 @@
 | implied_speed | sequence_03 | 2 | 2 | 2 | 0 | 2/2 | `track_id=4` & `track_id=6`, nhảy `84 m/s` ở frame 11→12; hai track tráo ID từ frame 12 đến hết frame 19 (track 4 ở x = 31,5 m suốt f12–19; xác nhận cặp ID swap `4 <-> 6`, `audit_log` dòng 10–11) |
 | no_support | sequence_04 | 1 | 1 | 1 | 0 | 1/1 | `track_id=90`, frame 4–11, `< 10 pts` (`0` điểm LiDAR trong box, box ma, `audit_log` dòng 13) |
 
-- **Tổng kết xác nhận cờ:** `8/8` cờ đúng (precision tổng `8/8`, `0` cờ sai); tổng quỹ đã dùng `12/30` lượt (`4` lượt `seq01`, `1` lượt `seq02` spot-check, `5` lượt `seq03`, `2` lượt `seq04`; còn lại `18` lượt cho `sequence_05`).
+- **Tổng kết xác nhận cờ:** `8/8` cờ đúng (precision tổng `8/8`, `0` cờ sai); tổng quỹ đã dùng `12/30` lượt (`4` lượt `seq01`, `1` lượt `seq02` spot-check, `5` lượt `seq03`, `2` lượt `seq04`; sau đó dùng thêm `5` lượt cho `sequence_05`, tổng `17/30`, còn `13` lượt).
+- **Hold-out `sequence_05` (sau tag `lock-d27`):** `3/3` cờ đúng (`audit_log` dòng 14–18). `calib_step` cam01 f12–19: xe đỗ track 4 khớp 2,9 px ở f11 rồi lệch 14,6 px từ f12, xe chạy track 7 lệch 11,5 px ở f14, lệch như nhau nên là calibration (`SNS`). `implied_speed` track 3 và 8: tráo ID từ f15 đến f19 (`LBL`).
 
 ## 2. Đánh giá sequence sạch (`sequence_02`)
 
