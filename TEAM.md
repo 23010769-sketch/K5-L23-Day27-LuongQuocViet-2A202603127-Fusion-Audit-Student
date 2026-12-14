@@ -29,9 +29,9 @@ Chia sequence 01–04 cho các máy: một sequence chỉ nằm trên một máy
 
 ## Ghi nhận T1 · Ba nhân chứng (frame 0, sequence 01)
 
-- Xe đỗ track: Chưa kiểm trên CVAT (cập nhật sau khi mở `sequence_01` frame 0)
-- Xe chạy track: Chưa kiểm trên CVAT (cập nhật sau khi mở `sequence_01` frame 0)
-- Nhân chứng đang bất đồng (nếu có): Chưa kiểm trên CVAT (cập nhật sau khi mở `sequence_01` frame 0)
+- Xe đỗ track: track 2, 4, 5, 6 (trên cam03 frame 0 khớp tốt, độ lệch 1.1–2.6 px)
+- Xe chạy track: track 7, 8, 9, 10 (trên cam03 frame 0 khớp tốt, độ lệch 1.0–3.0 px)
+- Nhân chứng đang bất đồng (nếu có): Không có ở frame 0 (điểm LiDAR, ảnh camera và cuboid 3D đồng thuận; lệch calibration trên cam03 chỉ bắt đầu từ frame 8)
 
 ## Cá nhân
 

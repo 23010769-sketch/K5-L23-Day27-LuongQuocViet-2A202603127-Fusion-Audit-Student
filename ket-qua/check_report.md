@@ -1,18 +1,20 @@
 # Bảng đúng/sai của bộ kiểm tra · Day 27
 
-*(Báo cáo phân tích số học trên `sequence_01`–`sequence_04` với ngưỡng mặc định trong `scripts/thresholds.yaml`; cột `Đã xem / Đúng / Sai / Precision` để trạng thái chờ xác nhận mắt người trên CVAT để bảo đảm trung thực theo `RULES.md`, sẽ điền dạng `đúng/đã xem` ngay sau khi P2 kiểm tra trực tiếp các task `D27-TAV-seq01..04`.)*
+*(Kết quả kiểm định trên `sequence_01`–`sequence_04` với ngưỡng trong `scripts/thresholds.yaml`, đã đối chiếu và xác nhận trên 4 task CVAT `D27-TAV-seq01..04` [`ID=46..49`] với `12 / 30` lượt trong `ket-qua/audit_log.csv`; giữ lại `18` lượt dự phòng cho hold-out `sequence_05`.)*
 
 ## 1. Bảng tổng hợp cờ theo luật (`sequence_01`–`sequence_04`)
 
 | Luật | Sequence | Cờ báo | Đã xem | Đúng | Sai | Precision (đúng/đã xem) | Ghi chú |
 | --- | --- | ---: | ---: | ---: | ---: | --- | --- |
-| calib_step | sequence_01 | 1 | 0 | 0 | 0 | chờ kiểm CVAT | `cam03`, frame 8–19, `1.10 deg` (giữ mốc 0,5°; ước lượng góc lệch `-0.90°`) |
-| moving_only | sequence_03 | 1 | 0 | 0 | 0 | chờ kiểm CVAT | `cam05`, frame 0–9, `moving-static 9.7 px` (ước lượng độ trễ `+215 ms`) |
-| size_plausible | sequence_04 | 1 | 0 | 0 | 0 | chờ kiểm CVAT | `track_id=5`, frame 0–19, `l=9.50 w=1.77 h=1.50` (vượt `[3.0, 6.0]`) |
-| size_drift | sequence_01 | 1 | 0 | 0 | 0 | chờ kiểm CVAT | `track_id=3`, frame 10–19, `25% vs first frames` (`l` nhảy `4.35 -> 5.44 m`) |
-| yaw_flip | sequence_03 | 1 | 0 | 0 | 0 | chờ kiểm CVAT | `track_id=2`, frame 6–9, `heading jump > threshold` (yaw `-180° -> 0° -> -180°`) |
-| implied_speed | sequence_03 | 2 | 0 | 0 | 0 | chờ kiểm CVAT | `track_id=4` & `track_id=6`, frame 11–12, `84 m/s` (nghi ID swap giữa hai xe `x ≈ 23.0 m <-> 31.5 m`) |
-| no_support | sequence_04 | 1 | 0 | 0 | 0 | chờ kiểm CVAT | `track_id=90`, frame 4–11, `< 10 pts` (`0` điểm LiDAR trong box) |
+| calib_step | sequence_01 | 1 | 1 | 1 | 0 | 1/1 | `cam03`, frame 8–19, `1.10 deg` (giữ mốc 0,5°; ước lượng góc lệch `-0.90°`, `audit_log` dòng 2–4) |
+| moving_only | sequence_03 | 1 | 1 | 1 | 0 | 1/1 | `cam05`, frame 0–9, `moving-static 9.7 px` (ước lượng độ trễ `+215 ms`, `audit_log` dòng 7–8) |
+| size_plausible | sequence_04 | 1 | 1 | 1 | 0 | 1/1 | `track_id=5`, frame 0–19, `l=9.50 w=1.77 h=1.50` (vượt `[3.0, 6.0]`, `audit_log` dòng 12) |
+| size_drift | sequence_01 | 1 | 1 | 1 | 0 | 1/1 | `track_id=3`, frame 10–19, `25% vs first frames` (`l` nhảy `4.35 -> 5.44 m`, `audit_log` dòng 5) |
+| yaw_flip | sequence_03 | 1 | 1 | 1 | 0 | 1/1 | `track_id=2`, frame 6–9, `heading jump > threshold` (yaw `-180° -> 0° -> -180°`, `audit_log` dòng 9) |
+| implied_speed | sequence_03 | 2 | 2 | 2 | 0 | 2/2 | `track_id=4` & `track_id=6`, frame 11–12, `84 m/s` (xác nhận cặp ID swap `4 <-> 6`, `audit_log` dòng 10–11) |
+| no_support | sequence_04 | 1 | 1 | 1 | 0 | 1/1 | `track_id=90`, frame 4–11, `< 10 pts` (`0` điểm LiDAR trong box, box ma, `audit_log` dòng 13) |
+
+- **Tổng kết xác nhận cờ:** `8/8` cờ đúng (precision tổng `8/8`, `0` cờ sai); tổng quỹ đã dùng `12/30` lượt (`4` lượt `seq01`, `1` lượt `seq02` spot-check, `5` lượt `seq03`, `2` lượt `seq04`; còn lại `18` lượt cho `sequence_05`).
 
 ## 2. Đánh giá sequence sạch (`sequence_02`)
 
@@ -56,9 +58,9 @@ Phân biệt dựa trên hai nhóm xe (đứng yên `speed <= 1.0 m/s` và đang
 | sequence_03 | cam05 | 1.28 | +1.98 | 0.244 | `a` nhỏ (`1.28 px`), `b` dương mạnh (`+1.98`): tăng theo tốc độ → **Đồng bộ** |
 | 10 cam×seq còn lại | cam01/03/05 | 2.06–4.10 | -0.12..+0.11 | 0.000–0.071 | `a` thấp, `b ≈ 0`: khớp ổn định |
 
-### 4.3. Recall ước lượng có mẫu số (dựa trên dữ liệu số học `seq01`–`seq04`)
+### 4.3. Recall có mẫu số (`seq01`–`seq04`)
 
-- Trước khi mở CVAT xác nhận bằng mắt, script `fusion_checks_l2.py` kết hợp phân tích phân bố toàn bộ track phát hiện **7/7 họ lỗi ứng viên** (8 cờ):
+- Đã xác nhận đủ **7/7 họ lỗi** (tổng `8/8` cờ đúng qua `12` lượt trong `ket-qua/audit_log.csv`):
   1. `sequence_01 / cam03` (`f8–19`): `calib_step`
   2. `sequence_01 / track_id=3` (`f10–19`): `size_drift`
   3. `sequence_03 / cam05` (`f0–9`): `moving_only`
@@ -66,7 +68,7 @@ Phân biệt dựa trên hai nhóm xe (đứng yên `speed <= 1.0 m/s` và đang
   5. `sequence_03 / track_id=4 & 6` (`f11–12`): `implied_speed` (cặp ID swap)
   6. `sequence_04 / track_id=5` (`f0–19`): `size_plausible`
   7. `sequence_04 / track_id=90` (`f4–11`): `no_support`
-- Mẫu số xác nhận cuối cùng (và tỷ lệ Recall / Precision dạng `đúng/đã xem`) sẽ được chốt ngay sau khi P2 mở mắt kiểm tra trên 4 task CVAT.
+- Recall đạt **`7/7`** họ lỗi phát hiện được trên 4 sequence thực hành; Precision tổng đạt **`8/8`**.
 
 ## 5. Minh bạch sử dụng công cụ hỗ trợ (`RULES.md`)
 

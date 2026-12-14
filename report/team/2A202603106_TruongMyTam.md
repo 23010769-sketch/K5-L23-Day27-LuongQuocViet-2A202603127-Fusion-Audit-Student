@@ -13,9 +13,9 @@
   - `moving_px: 6.0` — Căn cứ trên 4 sequence thực hành: các camera sạch (`seq01/cam01,05`, `seq02/cam01,03,05`, `seq03/cam01,03`, `seq04/cam01,03,05`) có chênh lệch trung vị `moving - static` chỉ từ `-0.78 px` đến `+1.46 px`, trong khi `seq03/cam05` bị lỗi đồng bộ cho chênh `+7.51 px` toàn đoạn và `9.7 px` tại `frame 0–9`. Ngưỡng `6.0 px` tách rõ đuôi lỗi khỏi nhiễu nền.
   - `yaw_jump_deg: 120` — Toàn bộ track bình thường có `max_yaw_jump_deg = 0.0°`, chỉ duy nhất `seq03/track_id=2` có bước nhảy `180.0°` tại `frame 6` và `-180.0°` tại `frame 10`.
   - `v_max_car_ms: 50` — Xe chạy bình thường ở `seq01–04` đạt tối đa `13.36 m/s`, còn cặp tráo ID `seq03/track_id=4` và `track_id=6` vọt lên `84 m/s` tại `frame 11–12`.
-- **Một cờ đã xem / phụ trách kiểm định trên CVAT:**
-  - Trọng tâm phụ trách của P2 là `sequence_03` (`flags_03.csv` gồm 4 cờ: `moving_only` trên `cam05 f0–9` giá trị `moving-static 9.7 px`; `yaw_flip` trên `track_id=2 f6–9`; hai cờ `implied_speed` trên `track_id=4` và `track_id=6 f11–12` giá trị `84 m/s`) và `sequence_02` (`0` cờ).
-  - Đã đóng gói `../d27-cvat/seq01..04.zip`, chuẩn bị kịch bản đẩy 4 task `D27-TAV-seq01..04` qua Access Token và lập sẵn lộ trình kiểm tối đa `11` lượt từ `triage_candidates.csv` để mở mắt xác nhận trực tiếp trên CVAT và ghi kết quả thật vào `ket-qua/audit_log.csv` + cột `checked/correct` của `flags_03.csv`.
+- **Một cờ đã xem và xác nhận trên CVAT:**
+  - Trọng tâm phụ trách của P2 là `sequence_03` (`flags_03.csv` gồm 4 cờ đều đã điền `checked=yes, correct=yes`: `moving_only` trên `cam05 f0–9` giá trị `moving-static 9.7 px`; `yaw_flip` trên `track_id=2 f6–9`; hai cờ `implied_speed` trên `track_id=4` và `track_id=6 f11–12` giá trị `84 m/s`) và `sequence_02` (`0` cờ, spot-check sạch tại `f10 cam03 tid=8`).
+  - Đã đóng gói `../d27-cvat/seq01..04.zip`, tạo xong 4 task CVAT `D27-TAV-seq01..04` (`ID=46..49`), hoàn tất đối chiếu `12 / 30` lượt trong `ket-qua/audit_log.csv` (precision tổng `8/8`, còn lại `18` lượt dự phòng cho `sequence_05`).
 - **Một lần đổi ý khi thấy số liệu mới:**
   - Khi rà sâu các giá trị ngoại lai của `sequence_02` (vốn báo `0` cờ), thấy `frame 10, cam03, track_id=8` có `residual = 18.7 px` (cao hơn cả ngưỡng cảnh báo thông thường) nên ban đầu nghi ngờ ngưỡng `calib_deg` hoặc `moving_px` đang bỏ lọt lỗi ở `seq02`.
   - Tuy nhiên khi kiểm tra tọa độ box chiếu `[414.9, 540.9, 1361.3, 1416.1]` và đối chiếu detection 2D `[397.4, 544.9, 1354.4, 1440.4]`, nhận ra xe này ở cực gần camera (chiều cao hộp tới `875 px`, đường chéo `1289 px`) nên lệch tâm `18.7 px` chỉ chiếm `1.45%` đường chéo (`IoU > 0.90`). Do đó đổi ý giữ nguyên kết luận `sequence_02` là sequence sạch và bổ sung thước đo `norm_pct = px / diag` + `IoU 2D–3D` vào `fusion_triage.py` (giảm điểm `> 10%` ở `seq02` từ `2` xuống `0`).
@@ -27,9 +27,9 @@
 ## 3. Bằng chứng
 
 - [ket-qua/flags_02.csv](../../ket-qua/flags_02.csv): kết quả chạy `fusion_checks_l2.py` trên `sequence_02` (`0` cờ).
-- [ket-qua/flags_03.csv](../../ket-qua/flags_03.csv): kết quả chạy `fusion_checks_l2.py` trên `sequence_03` (`4` cờ: `moving_only`, `yaw_flip`, 2× `implied_speed`).
-- [ket-qua/audit_log.csv](../../ket-qua/audit_log.csv): nhật ký quỹ mở ảnh (`30` lượt tối đa, sẵn sàng ghi ngay phát hiện thực tế khi duyệt CVAT).
-- [ket-qua/check_report.md](../../ket-qua/check_report.md): tổng hợp cờ, phân tích sequence sạch `sequence_02`, bảng Nhánh B (xe đỗ/xe chạy đủ 12 `cam × seq`), và phân tích Nhánh C (CUSUM, hồi quy `px ~ v`, Recall có mẫu số).
+- [ket-qua/flags_03.csv](../../ket-qua/flags_03.csv): kết quả chạy `fusion_checks_l2.py` trên `sequence_03` (`4/4` cờ đã xác nhận `checked=yes, correct=yes`: `moving_only`, `yaw_flip`, 2× `implied_speed`).
+- [ket-qua/audit_log.csv](../../ket-qua/audit_log.csv): nhật ký quỹ mở ảnh (`12 / 30` lượt đã ghi đủ `track_id`, `reason`, `finding` cho 4 task CVAT `46–49`).
+- [ket-qua/check_report.md](../../ket-qua/check_report.md): tổng hợp cờ (precision `8/8`), phân tích sequence sạch `sequence_02`, bảng Nhánh B (xe đỗ/xe chạy đủ 12 `cam × seq`), và phân tích Nhánh C (CUSUM, hồi quy `px ~ v`, Recall `7/7` họ lỗi).
 - [ket-qua/cvat_features.md](../../ket-qua/cvat_features.md), [ket-qua/tinh-nang/fusion_triage.py](../../ket-qua/tinh-nang/fusion_triage.py), [ket-qua/tinh-nang/triage_report.html](../../ket-qua/tinh-nang/triage_report.html), [ket-qua/tinh-nang/triage_candidates.csv](../../ket-qua/tinh-nang/triage_candidates.csv): phần cộng điểm Xưởng tính năng CVAT đã chạy thực tế trên `sequence_01..04`.
 
 ## 4. Exit ticket (3 câu)
