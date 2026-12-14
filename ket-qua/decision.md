@@ -22,4 +22,4 @@ Người lập: P3 (Trần Thị Ngọc Ánh, Trưởng QC). Bằng chứng: `ke
 | 05 (hold-out) | cam01 frame 0–11, cam03, cam05, 8 track khác | Release | Trung vị ≤ 2,6 px; 0 cờ khác | — |
 
 Mã nguyên nhân: `LBL` (người gán nhãn; box ma chấp nhận cả `MDL`), `MDL` (mô hình tiền gán nhãn / box ma), `SNS` (cảm biến/calib; đồng bộ chấp nhận cả `PRC`), `PRC` (quy trình/xử lý dữ liệu; đồng bộ chấp nhận cả `SNS`).
-Hold: ghi rõ cần kiểm gì thêm.
+Hold: ghi rõ cần kiểm gì thêm. Seq05 chưa mở ảnh nên trong `qc6.csv` ghi `sync_signature=chua_kiem` (số đo cho thấy xe đỗ và xe chạy lệch như nhau, nghiêng về calibration).

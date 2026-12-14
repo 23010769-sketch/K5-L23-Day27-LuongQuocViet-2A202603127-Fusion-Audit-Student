@@ -14,7 +14,7 @@ Người viết: P3 · Trần Thị Ngọc Ánh (Trưởng QC + Điều phối).
 - Bảng đúng/sai bộ kiểm tra và tách calibration vs đồng bộ: xem `ket-qua/check_report.md` (P2 · Tâm tổng hợp). Precision tổng **8/8**, không có cờ sai; recall ước lượng **7/7** họ lỗi nhóm xác nhận được.
 - Quỹ lượt mở ảnh đã dùng: `12 / 30` lượt (seq01: 4, seq02: 1, seq03: 5, seq04: 2; tối đa 2 lượt/track), chi tiết trong `ket-qua/audit_log.csv`. Còn 18 lượt cho seq05.
 
-Với ngưỡng đã khóa của 6 luật, seq01–04 cho 8 cờ (seq01: 2, seq02: 0, seq03: 4, seq04: 2), thuộc bốn họ lỗi:
+Với ngưỡng đã khóa của 6 luật, seq01–04 cho 8 cờ (seq01: 2, seq02: 0, seq03: 4, seq04: 2), gom thành bốn nhóm (7 họ lỗi):
 
 | Họ lỗi | Nơi | Con số |
 | --- | --- | --- |
