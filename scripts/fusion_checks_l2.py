@@ -204,6 +204,48 @@ def no_support(ctx):
     return out
 
 
+@rule("floating")
+def floating(ctx):
+    """Branch B rule 1: cuboid bottom more than 0.3 m above the ground plane z = -1.8 (or sunk below it)."""
+    out = []
+    for tid, rows in ctx["tracks"].items():
+        bad = [r["frame"] for r in rows if abs((r["z"] - r["h"] / 2) - (-1.8)) > 0.3]
+        for start, end in runs(bad):
+            worst = max((r for r in rows if start <= r["frame"] <= end), key=lambda r: abs(r["z"] - r["h"] / 2 + 1.8))
+            out.append(flag(ctx, "label", "floating", f"bottom {worst['z'] - worst['h'] / 2 + 1.8:+.2f} m vs ground",
+                            "", tid, start, end))
+    return out
+
+
+@rule("no_det_match")
+def no_det_match(ctx):
+    """Branch B rule 2: cuboid projects inside a camera image but no 2D detection lies within match_gate_px
+    for no_support_frames consecutive frames: the camera does not see what the LiDAR label claims (ghost box)."""
+    th, out, size = ctx["th"], [], ctx["calib"]["image_size"]
+    for cam, mounts in ctx["calib"]["cam_to_velo_by_frame"].items():
+        intrinsic = ctx["calib"]["intrinsic"][cam]
+        missing = {}
+        for frame in ctx["labels"]:
+            idx = frame["frame"]
+            extrinsic = velo_to_cam(mounts[idx])
+            dets = np.array(ctx["dets"][idx].get(cam) or np.zeros((0, 4)))
+            centres = (dets[:, :2] + dets[:, 2:]) / 2 if len(dets) else dets
+            for obj in frame["objects"]:
+                box = project_box(obj, intrinsic, extrinsic, size)
+                if box is None:
+                    continue
+                centre = np.array([(box[0] + box[2]) / 2, (box[1] + box[3]) / 2])
+                if not (0 <= centre[0] <= size[0] and 0 <= centre[1] <= size[1]):
+                    continue
+                if not len(centres) or np.linalg.norm(centres - centre, axis=1).min() > th["match_gate_px"]:
+                    missing.setdefault(obj["track_id"], []).append(idx)
+        for tid, frames in missing.items():
+            for start, end in runs(frames, th["no_support_frames"]):
+                out.append(flag(ctx, "label", "no_det_match", f"no 2D det within {th['match_gate_px']} px",
+                                cam, tid, start, end))
+    return out
+
+
 def rule_template(ctx):
     """Copy me (branch B). Rename, add @rule("your_name") above, add the name to rules_on.
 
