@@ -1,6 +1,6 @@
 # Quyết định bàn giao · Day 27
 
-Người lập: P3 (Trần Thị Ngọc Ánh, Trưởng QC). Bằng chứng: `ket-qua/flags_0N.csv`, `ket-qua/flags_holdout.csv`, `ket-qua/check_report.md`, `ket-qua/audit_log.csv` (12/30 lượt, 8/8 cờ seq01–04 xác nhận đúng) và `ket-qua/qc6.csv`. "Dòng N" là số dòng trong `audit_log.csv` (tính cả dòng tiêu đề).
+Người lập: P3 (Trần Thị Ngọc Ánh, Trưởng QC). Bằng chứng: `ket-qua/flags_0N.csv`, `ket-qua/flags_holdout.csv` (`3/3` cờ xác nhận đúng), `ket-qua/check_report.md`, `ket-qua/audit_log.csv` (`17/30` lượt: `12` lượt seq01–04 + `5` lượt seq05) và `ket-qua/qc6.csv`. "Dòng N" là số dòng trong `audit_log.csv` (tính cả dòng tiêu đề).
 
 | Sequence | Đơn vị (camera/track/đoạn) | Quyết định | Con số làm bằng chứng | Điều kiện |
 | --- | --- | --- | --- | --- |
@@ -17,9 +17,9 @@ Người lập: P3 (Trần Thị Ngọc Ánh, Trưởng QC). Bằng chứng: `ke
 | 04 | track 5, frame 0–19 | Rework (`LBL`) | l = 9,50 m (dải xe con 3,0–6,0 m), xác nhận trên cam01 frame 9 (dòng 12) | Đo lại chiều dài theo điểm LiDAR |
 | 04 | track 90, frame 4–11 | Rework (`MDL`) | 0 điểm LiDAR trong box, không có detection 2D khớp (dòng 13); track chỉ sống 8/20 frame, tốc độ 0,0 m/s | Xóa box ma; soát mô hình tiền gán nhãn đã sinh box này |
 | 04 | phần còn lại (3 camera, 9 track khác) | Release | Trung vị ≤ 3,08 px | — |
-| 05 (hold-out) | cam01 từ frame 12 đến 19 | Hold (`SNS`) | `calib_step` 0,75° ≈ 13 px; xe đỗ 13,4 px, xe chạy 12,4 px (không phụ thuộc vận tốc); chưa mở ảnh | Mở 2 lượt (xe đỗ và xe chạy, frame 13, cam01) trong 18 lượt còn lại; đúng thì Rework cam01 từ frame 12 |
-| 05 (hold-out) | track 3 và 8, frame 15–19 | Hold (`LBL`) | `implied_speed` 95 và 91 m/s ở frame 14→15: xe đỗ (x = 18,9 m) và xe chạy (x ≈ 13,6 m) tráo vị trí; chưa mở ảnh | Mở 1 lượt frame 15 cam01; đúng thì Rework, hoán đổi lại ID từ frame 15 |
-| 05 (hold-out) | cam01 frame 0–11, cam03, cam05, 8 track khác | Release | Trung vị ≤ 2,6 px; 0 cờ khác | — |
+| 05 (hold-out) | cam01 từ frame 12 đến 19 | Rework (`SNS`) | `calib_step` 0,75° ≈ 13 px; xe đỗ track 4 khớp `2,9 px` ở frame 11 rồi lệch `14,6 px` từ frame 12; xe chạy track 7 lệch `11,5 px` ở frame 14 (dòng 14–16) | Hiệu chỉnh lại ngoại tham số cam01, chạy lại `calib_step`: trung vị < 8,7 px (0,5°) trên frame 12–19 |
+| 05 (hold-out) | track 3 và 8, frame 15–19 | Rework (`LBL`) | `implied_speed` 95 và 91 m/s ở frame 14→15: track 3 nhảy từ xe đỗ sang xe chạy (cam03 frame 15, dòng 17) và track 8 nhảy ngược lại (cam05 frame 15, dòng 18) | Hoán đổi lại ID giữa track 3 và track 8 từ frame 15 đến 19; `implied_speed` không còn cờ |
+| 05 (hold-out) | cam01 frame 0–11, cam03, cam05, 8 track khác | Release | Trung vị ≤ 2,62 px; xe đỗ track 4 khớp `2,9 px` ở frame 11 (dòng 14) | — |
 
 Mã nguyên nhân: `LBL` (người gán nhãn; box ma chấp nhận cả `MDL`), `MDL` (mô hình tiền gán nhãn / box ma), `SNS` (cảm biến/calib; đồng bộ chấp nhận cả `PRC`), `PRC` (quy trình/xử lý dữ liệu; đồng bộ chấp nhận cả `SNS`).
-Hold: ghi rõ cần kiểm gì thêm. Seq05 chưa mở ảnh nên trong `qc6.csv` ghi `sync_signature=chua_kiem` (số đo cho thấy xe đỗ và xe chạy lệch như nhau, nghiêng về calibration).
+Hold: ghi rõ cần kiểm gì thêm (`seq03 cam05 frame 10–19` giữ Hold chờ kiểm lại sau khi đồng bộ frame 0–9). Seq05 đã xác nhận 5 lượt trong `audit_log.csv` (dòng 14–18).

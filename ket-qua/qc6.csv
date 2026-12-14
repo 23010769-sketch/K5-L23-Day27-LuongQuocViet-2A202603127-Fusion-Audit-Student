@@ -11,6 +11,6 @@ sequence_03,cam05,,co,1,0,SNS,Rework,"Frame 0-9: xe chay lech 18,4 px, xe do 0,8
 sequence_04,cam01,,khong,2,0,LBL,Rework,"Track 5 l = 9,50 m ca 20 frame (audit dong 12): do lai chieu dai; xoa box ma track 90 frame 4-11 (0 diem LiDAR, audit dong 13, LBL/MDL)"
 sequence_04,cam03,,khong,0,0,,Release,
 sequence_04,cam05,,khong,0,0,LBL,Rework,"Chi track 5 (sai kich thuoc) va box ma track 90 frame 4-11, da xac nhan tren cam01; camera khop (xe do 3,08 px, xe chay 2,31 px)"
-sequence_05,cam01,12,chua_kiem,0,0,SNS,Hold,"calib_step cam01 frame 12-19 (0,75 deg; xe do 13,4 px, xe chay 12,4 px) chua xac nhan tren CVAT: mo 2 luot (xe do + xe chay, frame 13) trong 18 luot con lai; dung thi Rework tu frame 12, frame 0-11 Release"
-sequence_05,cam03,,chua_kiem,0,0,LBL,Hold,"implied_speed track 3 (95 m/s) frame 14-15 chua xac nhan: mo frame 15 xem track 3/8 co doi ID; dung thi Rework track 3/8 frame 15-19"
-sequence_05,cam05,,chua_kiem,0,0,LBL,Hold,"implied_speed track 3/8 (95 va 91 m/s) frame 14-15 chua xac nhan; cung dieu kien nhu cam03"
+sequence_05,cam01,12,khong,1,0,SNS,Rework,"Tu frame 12: hieu chinh lai cam01 (0,75 deg; xe do tid=4 lech 14,6 px tu f12, xe chay tid=7 lech 11,5 px, audit dong 14-16); frame 0-11 Release; kem doi ID track 3/8 frame 15-19; mo lai khi trung vi do lech < 8,7 px tren frame 12-19"
+sequence_05,cam03,,khong,1,0,LBL,Rework,"Track 3 doi ID voi track 8 tu frame 15-19 (95 m/s, xac nhan tren cam03 f15, audit dong 17); phan con lai Release"
+sequence_05,cam05,,khong,1,0,LBL,Rework,"Track 8 doi ID voi track 3 tu frame 15-19 (91 m/s, xac nhan tren cam05 f15, audit dong 18); phan con lai Release"
