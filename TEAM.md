@@ -9,7 +9,7 @@
 
 ## Thành viên
 
-Nhóm gồm 3 thành viên. Dùng cột `Bí danh` (`P1` … `P3`) khi ghi cột `reviewer` trong `ket-qua/audit_log.csv`.
+Nhóm gồm 3 thành viên (coach đã đồng ý cho nhóm 3 người; `labkit` vẫn báo thiếu số lượng do đề mặc định 4–5 người). Dùng cột `Bí danh` (`P1` … `P3`) khi ghi cột `reviewer` trong `ket-qua/audit_log.csv`.
 
 | STT | Họ tên | MSSV | Email | Bí danh | Vai trò |
 | --: | ------ | ---- | ----- | ------- | ------- |
