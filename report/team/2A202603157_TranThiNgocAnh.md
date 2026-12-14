@@ -1,24 +1,24 @@
-# Báo cáo cá nhân — TranThiNgocAnh-03157
+# Báo cáo cá nhân — TranThiNgocAnh-2A202603157
 
 ## 1. Thông tin thành viên
 
 - Họ tên: Trần Thị Ngọc Ánh
-- MSSV: 03157 (đầy đủ: 2A202603157)
+- MSSV: 2A202603157
 - Email: -
 - Bí danh & vai trò trong nhóm: P3 · Trưởng QC + Điều phối (CVAT `sequence_04`)
 
 ## 2. Phần việc phụ trách và đóng góp cụ thể
 
-- Lập `ket-qua/qc6.csv` (15 dòng camera × sequence, gồm seq05) và `ket-qua/decision.md` (16 đơn vị quyết định, mọi Hold/Rework có điều kiện).
+- Lập `ket-qua/qc6.csv` (15 dòng camera × sequence, gồm seq05; cột `flags_confirmed`/`flags_false` lấy từ 12 lượt trong `audit_log.csv`: 8 đúng, 0 sai) và `ket-qua/decision.md` (16 đơn vị quyết định, mọi Hold/Rework có điều kiện, mỗi Rework trỏ về một dòng `audit_log.csv`).
 - Viết `report/team/group_report.md` và 5 slide `ket-qua/present.pdf`; giữ mốc 80′ / 135′.
 - Ngưỡng đã đề xuất và con số làm căn cứ: điều kiện mở lại calibration là trung vị lệch < 8,7 px, đúng bằng tiêu chí lô 0,5° (1000·tan 0,5°); seq01 cam03 đang ở 18,7–20,5 px, seq05 cam01 ở 12,4–13,4 px.
 - Một cờ đã xem trên CVAT (seq / frame / track / camera, đúng hay sai, vì sao): (điền sau lượt mở ảnh) dự kiến seq04 frame 6 track 90 cam01 để xác nhận box ma: script báo < 10 điểm LiDAR, tốc độ 0,0 m/s, track chỉ sống 8/20 frame.
-- Một lần đổi ý khi thấy số liệu mới: định Release cả cam05 seq03 sau khi tách frame 0–9 ra Rework; khi thấy frame 10–19 xe chạy vẫn lệch 5,0 px so với xe đỗ 2,1 px (camera khác chỉ chênh ≤ 1,5 px), tôi đổi đoạn 10–19 thành Hold.
+- Một lần đổi ý khi thấy số liệu mới: bản nháp đầu tôi để seq05 cam01 từ frame 12 là Rework vì số đo rất rõ (0,75°, xe đỗ 13,4 px ≈ xe chạy 12,4 px). Khi đối chiếu `audit_log.csv` thấy 12 lượt đều nằm ở seq01–04, chưa lượt nào mở seq05, tôi đổi 3 cờ seq05 sang Hold với điều kiện mở ảnh xác nhận, đúng cây quyết định của đề (có cờ nhưng chưa đủ bằng chứng → Hold).
 - Dấu hiệu tin nhất để phân biệt calibration và đồng bộ: so độ lệch xe đỗ với xe chạy trên cùng camera. Seq01 cam03 từ frame 8: xe đỗ 18,7 px, xe chạy 20,5 px, lệch như nhau nên là calibration. Seq03 cam05 frame 0–9: xe đỗ 1,9 px, xe chạy 12,5 px nên là đồng bộ.
 
 ## 3. Bằng chứng
 
-- Các dòng đã ghi / phụ trách trong `ket-qua/`: `qc6.csv` (toàn bộ), `decision.md` (toàn bộ), `present.pdf` (5 slide); `report/team/group_report.md`.
+- Các dòng đã ghi / phụ trách trong `ket-qua/`: `qc6.csv` (toàn bộ 15 dòng), `decision.md` (toàn bộ 16 dòng), `present.pdf` (5 slide); `report/team/group_report.md`.
 
 ## 4. Exit ticket (3 câu)
 
